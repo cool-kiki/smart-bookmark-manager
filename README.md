@@ -19,6 +19,29 @@ A production-ready bookmark manager built with Next.js 14, Supabase, and Google 
 - Tailwind CSS
 - Vercel (Deployment)
 
+## 🛠️ Challenges & Solutions
+
+During development, several technical hurdles were encountered and resolved:
+
+### 1. Git Authentication & Remote Management
+- **Problem**: Encountered `403 Permission Denied` and `Repository not found` errors when pushing code to GitHub.
+- **Solution**: 
+  - Identified a mismatch between the local Git credentials (`Krithi01`) and the repository owner (`cool-kiki`). 
+  - Resolved by clearing the **Windows Credential Manager** entries and re-authenticating.
+  - Handled the `[rejected] (fetch first)` error on new repositories by using a force push to initialize the remote state with local code.
+
+### 2. Real-time Multi-tab Synchronization
+- **Problem**: Updating a bookmark in one tab didn't reflect in others without a manual refresh.
+- **Solution**: Leveraged **Supabase Realtime** subscriptions. Implemented a `useEffect` hook in the client dashboard to listen for `INSERT`, `UPDATE`, and `DELETE` events on the `bookmarks` table, ensuring the UI stays in sync instantly.
+
+### 3. Secure Data Access (RLS)
+- **Problem**: Ensuring users can only see and manage their own bookmarks without complex backend logic.
+- **Solution**: Implemented **Supabase Row Level Security (RLS)** policies. This offloads the authorization logic to the database level, ensuring that even if a user tries to access another's ID, the database rejects the request based on the `auth.uid()`.
+
+### 4. Metadata Scraping
+- **Problem**: Automatically fetching website titles when a user adds a URL.
+- **Solution**: Created a Next.js **Route Handler** (`/api/metadata`) that fetches the target HTML and extracts the `<title>` tag on the server side to avoid CORS issues.
+
 ## Getting Started
 
 ### Prerequisites
