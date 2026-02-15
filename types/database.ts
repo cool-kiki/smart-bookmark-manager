@@ -4,6 +4,9 @@ export interface Bookmark {
     url: string
     title: string
     created_at: string
+    image_url?: string | null
+    description?: string | null
+    tags?: string[] | null
 }
 
 export interface Database {
